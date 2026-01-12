@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+</body>
+<script>
+    const questions = [
+        { q: "JS stands for?", a: "JavaScript" },
+        { q: "HTML tag for JS?", a: "script" }
+    ];
+
+    let index = 0;
+
+    function show() {
+        document.body.innerHTML += `<p>${questions[index].q}</p>`;
+    }
+
+    show();
+</script>
+
+</html>

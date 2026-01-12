@@ -1,0 +1,11 @@
+<input id="guess">
+<button onclick="check()">Check</button>
+
+<script>
+let number = Math.floor(Math.random() * 10) + 1;
+
+function check() {
+  let guess = Number(document.getElementById("guess").value);
+  alert(guess === number ? "Correct!" : "Try Again");
+}
+</script>

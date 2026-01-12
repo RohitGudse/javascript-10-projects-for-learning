@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<input id="amount" placeholder="Amount">
+<input id="desc" placeholder="Description">
+<button onclick="addExpense()">Add</button>
+
+<ul id="list"></ul>
+<h3 id="total"></h3>
+
+<script>
+let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+function addExpense() {
+  let amount = Number(document.getElementById("amount").value);
+  let desc = document.getElementById("desc").value;
+
+  expenses.push({ amount, desc });
+  save();
+}
+
+function save() {
+  localStorage.setItem("expenses", JSON.stringify(expenses));
+  render();
+}
+
+function render() {
+  let total = 0;
+  let list = document.getElementById("list");
+  list.innerHTML = "";
+
+  expenses.forEach(e => {
+    total += e.amount;
+    let li = document.createElement("li");
+    li.innerText = `${e.desc} - ₹${e.amount}`;
+    list.appendChild(li);
+  });
+
+  document.getElementById("total").innerText = "Total: ₹" + total;
+}
+
+render();
+</script>
+
+</body>
+</html>

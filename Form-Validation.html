@@ -1,0 +1,13 @@
+<input id="email">
+<button onclick="validate()">Submit</button>
+
+<script>
+function validate() {
+  let email = document.getElementById("email").value;
+  if (!email.includes("@")) {
+    alert("Invalid Email");
+  } else {
+    alert("Valid");
+  }
+}
+</script>
